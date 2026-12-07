@@ -133,7 +133,7 @@ SEGMENT_ANNOTATIONS_CONFIG = {
     'temperature': 1.0,  # Updated from 0.2 for Gemini 3.8
     'top_p': 1, 
     'thinking_config': { 
-        'thinking_level': 'low'  # Replaced thinking_budget
+        'thinking_level': 'MEDIUM'  # Replaced thinking_budget
     },
 }
 
