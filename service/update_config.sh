@@ -15,4 +15,4 @@
 
 # Update runtime environment variables without having to fully redeploy the cloud function.
 gcloud functions deploy vigenair \
---update-env-vars CONFIG_TRANSCRIPTION_MODEL_WHISPER=large,CONFIG_TRANSCRIPTION_MODEL_GEMINI=gemini-1.5-pro,CONFIG_TEXT_MODEL=gemini-1.5-pro
+--update-env-vars CONFIG_TRANSCRIPTION_MODEL_WHISPER=large,CONFIG_TRANSCRIPTION_MODEL_GEMINI=gemini-3.8-flash,CONFIG_TEXT_MODEL=gemini-3.8-flash

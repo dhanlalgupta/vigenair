@@ -48,13 +48,13 @@ export const CONFIG = {
         projectId: '<gcp-project-id>',
         location: '<vertexai-region>',
         quotaLimitDelay: 10 * 1000, // 10s,
-        model: 'gemini-2.5-flash',
+        model: 'gemini-3.8-flash',
         modelParams: {
             temperature: 1,
             topP: 1,
             maxOutputTokens: 8192,
             thinkingConfig: {
-                thinkingBudget: 0,
+                thinkingLevel: 'MEDIUM',
             },
         },
         generationPrompt: PROMPTS.generationPrompt,

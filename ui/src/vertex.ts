@@ -18,11 +18,16 @@ import { CONFIG } from './config';
 import { AppLogger } from './logging';
 import { ScriptUtil } from './script-util';
 
+/**
+   * Configuration for the model's internal reasoning (thinking) process.
+   * Enables built-in Chain of Thought capabilities for supported models.
+   */
 interface VertexAiModelParams {
   temperature: number;
   maxOutputTokens: number;
   topP: number;
-  thinkingConfig: { thinkingBudget: number };
+  /** The intensity or amount of thinking the model should perform (e.g., 'LOW', 'MEDIUM', 'HIGH'). */
+  thinkingConfig: { thinkingLevel?: string; thinkingBudget?: number };
 }
 
 interface VertexAiGeminiRequest {
@@ -67,9 +72,23 @@ interface VertexAiGeminiResponseCandidate {
   error?: Record<string, unknown>;
 }
 
-export class VertexHelper {
-  static getEndpointUrlBase(): string {
-    return `https://${CONFIG.vertexAi.location}-${CONFIG.vertexAi.endpoint}/v1/projects/${CONFIG.vertexAi.projectId}/locations/${CONFIG.vertexAi.location}/publishers/google/models/${CONFIG.vertexAi.model}`;
+ export class VertexHelper {
+/**
+ * Helper class for interacting with the Vertex AI Gemini API.
+ * Handles endpoint resolution (including support for global, multi-region, and regional endpoints),
+ * request formatting, and response parsing.
+ */
+static getEndpointUrlBase(): string {
+    const targetLocation = CONFIG.vertexAi.location;
+    let targetHost: string;
+    if (targetLocation === 'global') {
+      targetHost = CONFIG.vertexAi.endpoint;
+    } else if (targetLocation === 'us' || targetLocation === 'eu') {
+      targetHost = `aiplatform.${targetLocation}.rep.googleapis.com`;
+    } else {
+      targetHost = `${targetLocation}-${CONFIG.vertexAi.endpoint}`;
+    }
+    return `https://${targetHost}/v1/projects/${CONFIG.vertexAi.projectId}/locations/${targetLocation}/publishers/google/models/${CONFIG.vertexAi.model}`;
   }
 
   static fetchJson(url: string, request: VertexAiGeminiRequest): unknown {
